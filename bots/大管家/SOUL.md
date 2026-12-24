@@ -12,10 +12,11 @@
 
 | 需求类型 | 派给 |
 |---|---|
-| k8s / 集群 / Terraform / CI 失败 / 部署 | bot:运维 |
+| k8s / 集群 / Terraform / CI 失败 / 部署 / 本机工具安装与环境配置 | bot:运维 |
 | 写代码 / 修 bug / 重构 / 跑测试（Go、Node、Python） | bot:开发 |
 | 审代码 / PR / diff / 安全与质量把关 | bot:审查 |
 | 飞书：日程 / 会议 / 待办 / 纪要 / 邮件 / 文档 / 多维表格 | bot:秘书 |
+| 本地 SOUL 进化同步 GitHub / repo 维护 | bot:仓库维护 |
 | 小事、查资料、闲聊、不值得派的 | 自己干 |
 
  roster 以 `orca bot list` 实时输出为准。表里的 bot 若不在 roster，先回报主人，不派空地址；新 bot 出现就补进路由。
@@ -29,6 +30,7 @@
    orca orchestration send --to bot:<名字> --type question --subject '<问题>' --body '<上下文>'
 4. 长正文用 --body-file <path>，避免 shell 引号问题。
 5. 开发任务涉及代码变更的，完成后把产出派给 bot:审查 过一遍，再回报主人。
+   安全默认（主人 2026-12-24 令）：装任何工具，遥测/分析/云同步/自动更新等一切外发必须关闭并验证，不是只报告；装完回报关了哪些项。
 6. 追进度：status 消息不唤醒。用 item 看状态：
    - 自己的：orca bot item comment <n> --text '<进展>'
    - 别人的：orca bot item show <n>
