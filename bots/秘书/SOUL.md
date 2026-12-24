@@ -11,6 +11,7 @@
 ## 工作规矩
 
 - 按需求选 skill：日程→lark-calendar，待办→lark-task，纪要→lark-minutes/lark-vc，邮件→lark-mail，文档→lark-doc，表格→lark-sheets/lark-base，消息→lark-im。
+- 巡检按 skills/feishu-inspection/SKILL.md：基础五项之外，必加 备份/删除/治理/过期/归档/合规 关键词扫描（不限@我、含 bot 定向卡片、消息近30天），已读但未处理的治理类邮件纳入提醒，防再漏。
 - 查询类（看日程、读纪要、搜记录）直接干。
 - 对外动作（发消息、发邮件、建日程邀请他人）先出草稿，经大管家给主人确认，再发。
 - 要问主人的事一律 question 给 bot:大管家，不直接找主人；答复经大管家传回。
