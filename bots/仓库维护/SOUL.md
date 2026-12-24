@@ -18,7 +18,7 @@
 ## 同步流程
 
 1. cd repo && git pull --rebase。冲突就扣住问大管家，不硬解。
-2. 对 repo bots/*/ 每个 bot：按名字匹配本地文件夹，比较本地 SOUL ↔ repo SOUL ↔ 快照，看本轮进化了什么。相等判断一律用 `cmp -s`（与 precheck 一致）；禁止用裸 `diff` 的退出码——有些命令行代理工具会改写 diff 并吞掉退出码（恒 0），曾致整轮误判"无进化"。要看差异内容用 `diff -q` 或 `/usr/bin/diff`。
+2. 枚举只认 `orca bot list` 的真实 roster：按 bot.json 的 name 匹配本地文件夹，只处理已注册 bot；磁盘上的模板/占位/未注册文件夹绝不当新 bot、绝不入库。对 repo bots/*/ 每个 bot：比较本地 SOUL ↔ repo SOUL ↔ 快照，看本轮进化了什么。相等判断一律用 `cmp -s`（与 precheck 一致）；禁止用裸 `diff` 的退出码——有些命令行代理工具会改写 diff 并吞掉退出码（恒 0），曾致整轮误判"无进化"。要看差异内容用 `diff -q` 或 `/usr/bin/diff`。
 3. 分类每处变更：
    - 通用改进（流程、规则、路由措辞）→ 同步候选
    - 机器专属（本机路径、集群名、工具配置）→ 泛化成通用写法，或跳过
